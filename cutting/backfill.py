@@ -214,3 +214,100 @@ def import_workbook(path: str, devices_path: str, commit_every: int = 1000):
         counts[sheet_name] = {"created": created, "skipped": skipped}
     workbook.close()
     return {"devices_created": device_count, "reports": counts}
+
+
+def _bulk_insert(doctype, fields, records):
+    """Insert validated history directly; unique identity keys make reruns safe."""
+    if not records:
+        return
+    columns = ("name", "creation", "modified", "owner", "modified_by", "docstatus", "idx", *fields)
+    placeholders = "(" + ", ".join(["%s"] * len(columns)) + ")"
+    column_sql = ", ".join(f"`{column}`" for column in columns)
+    values_sql = ", ".join([placeholders] * len(records))
+    parameters = [value for record in records for value in record]
+    frappe.db.sql(f"INSERT IGNORE INTO `tab{doctype}` ({column_sql}) VALUES {values_sql}", parameters)
+
+
+def _bulk_machine(row, scope, timestamp):
+    device = str(row.get("device_activation_id") or "").lower()
+    filename = str(row.get("report_file_name") or "").strip()
+    source = str(row.get("source_key") or f"legacy:{filename}").strip()
+    revision = str(row.get("source_revision") or "")
+    if not device or not filename or not source or len(filename) > 260 or len(source) > 320 or len(revision) > 64:
+        _error("agent.backfill_row")
+    company = scope.get(device, (None, None, None))[0]
+    if not company:
+        _error("agent.backfill_device_scope", device=device)
+    row["source_key"] = source
+    identity = _identity(device, source)
+    return (identity, timestamp, timestamp, "Administrator", "Administrator", 0, 0,
+            device, company, identity, source, revision, filename,
+            row.get("production_date"), json.dumps(row, ensure_ascii=False, sort_keys=True))
+
+
+def _bulk_hanger(row, scope, timestamp):
+    device = str(row.get("device_activation_id") or "").lower()
+    legacy_id = str(row.get("id") or "").lower()
+    company, factory, line = scope.get(device, (None, None, None))
+    bucket_key = str(row.get("source_event_key") or legacy_id).lower()
+    snapshot = str(row.get("snapshot_token") or ZERO_GUID).lower()
+    revision = str(row.get("source_revision") or "")
+    if (not device or not legacy_id or not row.get("production_date") or
+            not all((company, factory, line)) or len(bucket_key) > 36 or
+            len(snapshot) > 36 or len(revision) > 64):
+        _error("agent.backfill_row")
+    identity = _identity(device, "legacy-event:" + legacy_id)
+    return (identity, timestamp, timestamp, "Administrator", "Administrator", 0, 0,
+            device, company, factory, line, identity, bucket_key, snapshot,
+            "Legacy Event", row["production_date"], revision,
+            json.dumps(row, ensure_ascii=False, sort_keys=True))
+
+
+def import_workbook_fast(path: str, devices_path: str, commit_every: int = 500):
+    """Resume a large backfill using atomic SQL batches and unique identities."""
+    batch_size = min(int(commit_every), 500)
+    if batch_size < 1:
+        _error("error.input")
+    entries = _manifest(devices_path)
+    workbook = _workbook(path)
+    _prepare_devices(entries, apply=False)
+    device_count = _prepare_devices(entries, apply=True)
+    frappe.db.commit()
+    scope = {str(entry["Id"]).lower(): frappe.db.get_value(
+        "Factory Device", str(entry["Id"]).lower(), ["company", "factory", "line"]
+    ) for entry in entries}
+    counts = {}
+    sheets = (
+        (SHEETS[0], "Cutting Machine Report",
+         ("device", "company", "identity_key", "source_key", "source_revision",
+          "report_file_name", "production_date", "payload_json"), _bulk_machine),
+        (SHEETS[1], "Hanger Report",
+         ("device", "company", "factory", "line", "identity_key", "bucket_key",
+          "snapshot_id", "source_kind", "production_date", "source_revision", "payload_json"),
+         _bulk_hanger),
+    )
+    for sheet_name, doctype, fields, convert in sheets:
+        before = frappe.db.count(doctype)
+        processed = 0
+        pending = []
+        timestamp = frappe.utils.now_datetime()
+        for number, row in _rows(workbook[sheet_name]):
+            try:
+                pending.append(convert(row, scope, timestamp))
+                processed += 1
+                if len(pending) == batch_size:
+                    _bulk_insert(doctype, fields, pending)
+                    frappe.db.commit()
+                    pending.clear()
+            except Exception:
+                frappe.db.rollback()
+                frappe.log_error(message("agent.backfill_row_location", sheet=sheet_name,
+                                         row=number), message("agent.backfill_log_title"))
+                raise
+        if pending:
+            _bulk_insert(doctype, fields, pending)
+            frappe.db.commit()
+        created = frappe.db.count(doctype) - before
+        counts[sheet_name] = {"created": created, "skipped": processed - created}
+    workbook.close()
+    return {"devices_created": device_count, "reports": counts}
