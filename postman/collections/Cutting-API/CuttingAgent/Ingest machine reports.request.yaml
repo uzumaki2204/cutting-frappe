@@ -1,0 +1,21 @@
+$kind: http-request
+url: '{{baseUrl}}/api/method/cutting.agent_api.ingest_machine_reports'
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {"id":"{{deviceId}}","reports":[{"report_file_name":"cutting-example.xml","source_key":"postman:cutting-example","source_revision":"1","production_date":"{{fromDate}}"}]}
+order: 6003
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Machine report acknowledged", () => {
+        pm.response.to.have.status(200);
+        const data = pm.response.json().message.data;
+        pm.expect(data.items).to.have.length(1);
+        pm.expect(["created", "updated", "duplicate"]).to.include(data.items[0].status);
+      });

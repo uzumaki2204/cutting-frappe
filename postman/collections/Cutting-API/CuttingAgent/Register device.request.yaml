@@ -1,0 +1,19 @@
+$kind: http-request
+url: '{{baseUrl}}/api/method/cutting.agent_api.register_device'
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {"id":"{{deviceId}}"}
+order: 6001
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Approved device", () => {
+        pm.response.to.have.status(200);
+        pm.expect(pm.response.json().message.data.status).to.eql("Approved");
+      });

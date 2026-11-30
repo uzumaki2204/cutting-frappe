@@ -14,3 +14,6 @@ variables:
   toDate: '2026-10-29'
   generation: ''
   occurredAt: ''
+  snapshotId: ''
+  bucketKey: ''
+  departmentId: '0'

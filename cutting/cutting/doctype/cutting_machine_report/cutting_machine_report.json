@@ -1,0 +1,27 @@
+{
+  "doctype": "DocType",
+  "name": "Cutting Machine Report",
+  "module": "Cutting",
+  "custom": 0,
+  "autoname": "hash",
+  "allow_import": 0,
+  "track_changes": 0,
+  "sort_field": "creation",
+  "sort_order": "DESC",
+  "fields": [
+    {"fieldname": "device", "label": "Factory Device", "fieldtype": "Link", "options": "Factory Device", "reqd": 1, "in_list_view": 1, "in_standard_filter": 1},
+    {"fieldname": "company", "label": "Company", "fieldtype": "Link", "options": "Company", "reqd": 1, "in_standard_filter": 1},
+    {"fieldname": "identity_key", "label": "Identity Key", "fieldtype": "Data", "length": 64, "reqd": 1, "unique": 1, "read_only": 1, "hidden": 1},
+    {"fieldname": "source_key", "label": "Source Key", "fieldtype": "Data", "length": 320, "reqd": 1, "in_list_view": 1},
+    {"fieldname": "source_revision", "label": "Source Revision", "fieldtype": "Data", "length": 64},
+    {"fieldname": "report_file_name", "label": "Report File Name", "fieldtype": "Data", "length": 260, "reqd": 1, "in_list_view": 1},
+    {"fieldname": "production_date", "label": "Production Date", "fieldtype": "Date", "in_standard_filter": 1},
+    {"fieldname": "payload_json", "label": "Report Data", "fieldtype": "Long Text", "reqd": 1}
+  ],
+  "permissions": [
+    {"role": "Cutting Manager", "read": 1, "report": 1, "export": 1},
+    {"role": "Cutting Viewer", "read": 1, "report": 1, "export": 1},
+    {"role": "System Manager", "read": 1, "report": 1, "export": 1}
+  ],
+  "field_order": ["device", "company", "identity_key", "source_key", "source_revision", "report_file_name", "production_date", "payload_json"]
+}
