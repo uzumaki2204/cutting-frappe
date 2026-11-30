@@ -1,9 +1,0 @@
-$kind: collection
-name: CuttingAgent
-order: 6000
-auth:
-  type: apikey
-  credentials:
-    key: Authorization
-    value: "{{apiKey}}"
-    in: header

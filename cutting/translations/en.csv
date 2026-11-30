@@ -1,15 +1,4 @@
 Cutting Record,Cutting Record
-Cutting Machine Report,Cutting Machine Report
-Hanger Report,Hanger Report
-Cutting Agent,Cutting Agent
-Report Data,Report Data
-Identity Key,Identity Key
-Source Key,Source Key
-Source Revision,Source Revision
-Report File Name,Report File Name
-Production Date,Production Date
-Bucket Key,Bucket Key
-Snapshot ID,Snapshot ID
 Cutting History,Cutting History
 Cutting Manager,Cutting Manager
 Cutting Viewer,Cutting Viewer
@@ -28,16 +17,3 @@ CUTTING_SUMMARY_RESPONSE_200,.NET envelope with metadata and report rows from Fr
 CUTTING_SUMMARY_RESPONSE_400,Missing or invalid date range.
 CUTTING_SUMMARY_RESPONSE_403,Cutting Report Reader role required; System Manager and Administrator are also allowed.
 CUTTING_SUMMARY_RESPONSE_500,The Frappe Cutting reporting source is unavailable.
-Cutting Agent,Cutting Agent
-Cutting Machine Report,Cutting Machine Report
-Hanger Report,Hanger Report
-Identity Key,Identity Key
-Source Key,Source Key
-Source Revision,Source Revision
-Report File Name,Report File Name
-Report Data,Report Data
-Bucket Key,Bucket Key
-Snapshot ID,Snapshot ID
-Source Kind,Source Kind
-Snapshot,Snapshot
-Legacy Event,Legacy Event

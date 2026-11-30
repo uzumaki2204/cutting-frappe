@@ -1,15 +1,4 @@
 Cutting Record,Bản ghi Cutting
-Cutting Machine Report,Báo cáo máy cắt
-Hanger Report,Báo cáo Hanger
-Cutting Agent,Thiết bị đồng bộ Cutting
-Report Data,Dữ liệu báo cáo
-Identity Key,Khóa định danh
-Source Key,Khóa nguồn
-Source Revision,Phiên bản nguồn
-Report File Name,Tên tệp báo cáo
-Production Date,Ngày sản xuất
-Bucket Key,Khóa nhóm
-Snapshot ID,Mã snapshot
 Cutting History,Lịch sử Cutting
 Cutting Manager,Quản lý Cutting
 Cutting Viewer,Xem Cutting
@@ -52,16 +41,3 @@ Update,Cập nhật
 Delete,Xóa
 Restore,Khôi phục
 Import,Nhập dữ liệu
-Cutting Agent,Đại lý máy cắt
-Cutting Machine Report,Báo cáo máy cắt
-Hanger Report,Báo cáo Hanger
-Identity Key,Khóa định danh
-Source Key,Khóa nguồn
-Source Revision,Phiên bản nguồn
-Report File Name,Tên tệp báo cáo
-Report Data,Dữ liệu báo cáo
-Bucket Key,Khóa nhóm
-Snapshot ID,ID bản chụp
-Source Kind,Loại nguồn
-Snapshot,Bản chụp
-Legacy Event,Sự kiện cũ

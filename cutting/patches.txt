@@ -5,4 +5,4 @@ cutting.patches.backfill_cutting_standard_product_codes
 [post_model_sync]
 cutting.patches.add_summary_api_docs
 cutting.patches.allow_manager_historical_edits
-cutting.patches.add_agent_reports
+cutting.patches.release_agent_reports

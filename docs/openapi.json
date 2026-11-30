@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Cutting API",
-    "version": "0.1.43",
-    "description": "Standalone Cutting for Frappe 16. Tablet calls use approved Factory Device IDs. Desk calls use Frappe User roles. Frappe Delete permission controls hard deletes; deleting a Cutting Record also deletes its linked history snapshots. Standard Frappe Deleted Document recovery applies. Tablet/API deletes remain soft deletes subject to the site-day rule. The Cutting Summary compatibility method reads Frappe Cutting Record data. CuttingAgent machine and Hanger ingest use dedicated Frappe methods."
+    "version": "0.1.44",
+    "description": "Standalone Cutting for Frappe 16. Tablet calls use approved Factory Device IDs. Desk calls use Frappe User roles. Frappe Delete permission controls hard deletes; deleting a Cutting Record also deletes its linked history snapshots. Standard Frappe Deleted Document recovery applies. Tablet/API deletes remain soft deletes subject to the site-day rule. The Cutting Summary compatibility method reads Frappe Cutting Record data. Machine ingest is not included."
   },
   "servers": [
     {
@@ -11,66 +11,6 @@
     }
   ],
   "paths": {
-    "/api/method/cutting.agent_api.register_device": {
-      "post": {
-        "operationId": "cutting_agent_register_device",
-        "summary": "Activate an existing approved Factory Device for CuttingAgent",
-        "tags": ["CuttingAgent"],
-        "security": [{"FrappeToken": []}],
-        "requestBody": {"required": true, "content": {"application/json": {"schema": {"type": "object", "required": ["id"], "properties": {"id": {"type": "string", "format": "uuid"}}}}}},
-        "responses": {"200": {"description": "Device information in the Frappe message envelope."}, "403": {"description": "Cutting Agent role or device approval required."}}
-      }
-    },
-    "/api/method/cutting.agent_api.check_device": {
-      "post": {
-        "operationId": "cutting_agent_check_device",
-        "summary": "Check the approved Factory Device and assigned scope",
-        "tags": ["CuttingAgent"],
-        "security": [{"FrappeToken": []}],
-        "requestBody": {"required": true, "content": {"application/json": {"schema": {"type": "object", "required": ["id"], "properties": {"id": {"type": "string", "format": "uuid"}}}}}},
-        "responses": {"200": {"description": "Device information in the Frappe message envelope."}, "403": {"description": "Cutting Agent role or device approval required."}}
-      }
-    },
-    "/api/method/cutting.agent_api.ingest_machine_reports": {
-      "post": {
-        "operationId": "cutting_agent_ingest_machine_reports",
-        "summary": "Upsert Hashima, Bullmer and TMMultiCut60 reports",
-        "tags": ["CuttingAgent"],
-        "security": [{"FrappeToken": []}],
-        "requestBody": {"required": true, "content": {"application/json": {"schema": {"type": "object", "required": ["id", "reports"], "properties": {"id": {"type": "string", "format": "uuid"}, "reports": {"type": "array", "maxItems": 200, "items": {"type": "object", "required": ["report_file_name"], "properties": {"report_file_name": {"type": "string"}, "source_key": {"type": "string"}, "source_revision": {"type": "string"}, "production_date": {"type": ["string", "null"], "format": "date"}}}}}}}}},
-        "responses": {"200": {"description": "Counts and per-report created, updated, duplicate or rejected outcomes in the Frappe message envelope."}, "403": {"description": "Cutting Agent role or device approval required."}}
-      }
-    },
-    "/api/method/cutting.agent_api.ingest_hanger_reports": {
-      "post": {
-        "operationId": "cutting_agent_ingest_hanger_reports",
-        "summary": "Upsert one Hanger snapshot batch and remove stale snapshot buckets after the final batch",
-        "tags": ["CuttingAgent"],
-        "security": [{"FrappeToken": []}],
-        "requestBody": {"required": true, "content": {"application/json": {"schema": {"type": "object", "required": ["id", "snapshot_id", "production_date", "is_final_batch", "buckets"], "properties": {"id": {"type": "string", "format": "uuid"}, "snapshot_id": {"type": "string", "format": "uuid"}, "production_date": {"type": "string", "format": "date"}, "is_final_batch": {"type": "boolean"}, "buckets": {"type": "array", "maxItems": 200, "items": {"type": "object", "required": ["bucket_key", "source_revision", "production_date", "bucket_start_at"], "properties": {"bucket_key": {"type": "string", "format": "uuid"}, "source_revision": {"type": "string"}, "production_date": {"type": "string", "format": "date"}, "bucket_start_at": {"type": "string", "format": "date-time"}}}}}}}}},
-        "responses": {"200": {"description": "Counts and per-bucket outcomes in the Frappe message envelope."}, "403": {"description": "Cutting Agent role or device approval required."}}
-      }
-    },
-    "/api/method/cutting.agent_api.attendance_departments": {
-      "post": {
-        "operationId": "cutting_agent_attendance_departments",
-        "summary": "Read active attendance departments for the device company",
-        "tags": ["CuttingAgent"],
-        "security": [{"FrappeToken": []}],
-        "requestBody": {"required": true, "content": {"application/json": {"schema": {"type": "object", "required": ["id"], "properties": {"id": {"type": "string", "format": "uuid"}}}}}},
-        "responses": {"200": {"description": "Department IDs, codes and names in the Frappe message envelope."}, "403": {"description": "Cutting Agent role or device approval required."}}
-      }
-    },
-    "/api/method/cutting.agent_api.attendance_windows": {
-      "post": {
-        "operationId": "cutting_agent_attendance_windows",
-        "summary": "Read earliest and latest attendance times for requested dates",
-        "tags": ["CuttingAgent"],
-        "security": [{"FrappeToken": []}],
-        "requestBody": {"required": true, "content": {"application/json": {"schema": {"type": "object", "required": ["id", "department_id", "dates"], "properties": {"id": {"type": "string", "format": "uuid"}, "department_id": {"type": "integer"}, "dates": {"type": "array", "maxItems": 31, "items": {"type": "string", "format": "date"}}}}}}},
-        "responses": {"200": {"description": "Requested dates and attendance time windows in the Frappe message envelope."}, "403": {"description": "Cutting Agent role or device approval required."}}
-      }
-    },
     "/api/method/cutting.api.translations": {
       "get": {
         "operationId": "cutting_api_translations",
