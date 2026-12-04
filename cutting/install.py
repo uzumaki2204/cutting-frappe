@@ -53,4 +53,9 @@ def after_migrate():
         }).insert(ignore_permissions=True)
     ensure_catalog()
     ensure_history_identity_index()
+    ensure_record_device_index()
     frappe.clear_cache()
+
+
+def ensure_record_device_index():
+    frappe.db.add_index("Cutting Record", ["device"], "cutting_record_device")
