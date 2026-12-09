@@ -7,3 +7,4 @@ cutting.patches.add_summary_api_docs
 cutting.patches.allow_manager_historical_edits
 cutting.patches.release_agent_reports
 cutting.patches.add_record_device_index
+cutting.patches.filter_contract_only_companies

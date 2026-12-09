@@ -69,7 +69,8 @@
       "fieldname": "company",
       "label": "Company",
       "fieldtype": "Link",
-      "options": "Company"
+      "options": "Company",
+      "link_filters": "[[\"Company\", \"contract_management_only\", \"=\", 0]]"
     },
     {
       "fieldname": "device",
