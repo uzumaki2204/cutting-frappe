@@ -3,7 +3,8 @@ frappe.pages["cutting-reports"].on_page_load = function (wrapper) {
     const page = frappe.ui.make_app_page({ parent: wrapper, title: t("ui.reports"), single_column: true });
     const controls = {};
     const add = (fieldname, label, fieldtype, options, value) => {
-      controls[fieldname] = page.add_field({ fieldname, label: t(label), fieldtype, options, default: value });
+      controls[fieldname] = page.add_field({ fieldname, label: t(label), fieldtype, options, default: value,
+        ...(fieldname === "company" ? { link_filters: JSON.stringify([["Company", "contract_management_only", "=", 0]]) } : {}) });
       controls[fieldname].$input?.attr("aria-label", t(label));
     };
     add("from_date", "ui.from", "Date", null, frappe.datetime.get_today());
