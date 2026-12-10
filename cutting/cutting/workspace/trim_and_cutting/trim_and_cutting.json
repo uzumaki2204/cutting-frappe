@@ -12,7 +12,7 @@
   "for_user": "",
   "icon": "layout-dashboard",
   "sequence_id": 10,
-  "content": "[{\"id\":\"trimCard1\",\"type\":\"card\",\"data\":{\"card_name\":\"Quản lý TRIM\",\"col\":6}},{\"id\":\"cutCard01\",\"type\":\"card\",\"data\":{\"card_name\":\"Quản lý Cutting\",\"col\":6}}]",
+  "content": "[{\"id\":\"cutTablet\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Cutting Tablet (/cutting)\",\"col\":3}},{\"id\":\"cutBreak\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"trimCard1\",\"type\":\"card\",\"data\":{\"card_name\":\"Quản lý TRIM\",\"col\":6}},{\"id\":\"cutCard01\",\"type\":\"card\",\"data\":{\"card_name\":\"Quản lý Cutting\",\"col\":6}}]",
   "links": [
     {
       "type": "Card Break",
@@ -67,7 +67,14 @@
       "link_to": "Cutting Standard"
     }
   ],
-  "shortcuts": [],
+  "shortcuts": [
+    {
+      "type": "URL",
+      "label": "Cutting Tablet (/cutting)",
+      "url": "/cutting",
+      "color": "Blue"
+    }
+  ],
   "roles": [
     {
       "role": "Trim Manager"
