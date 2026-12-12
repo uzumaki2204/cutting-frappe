@@ -24,7 +24,10 @@ after_request = [
     "cutting.api_response.direct_summary_response",
     "cutting.desk_landing.open_default_workspace",
 ]
-app_include_js = ["/assets/cutting/js/i18n.js"]
+app_include_js = [
+    "/assets/cutting/js/i18n.js",
+    "/assets/cutting/js/cutting_list_defaults.js",
+]
 
 data_import_providers = {
     "Cutting Standard": "cutting.standard_data_import.CuttingStandardImportProvider",

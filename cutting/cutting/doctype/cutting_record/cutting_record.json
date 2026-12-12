@@ -179,5 +179,6 @@
     "deleted_at",
     "deleted_by",
     "note"
-  ]
+  ],
+  "title_field": "product"
 }

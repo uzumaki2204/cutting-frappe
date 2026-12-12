@@ -140,5 +140,6 @@
     "source",
     "actor",
     "note"
-  ]
+  ],
+  "title_field": "action"
 }

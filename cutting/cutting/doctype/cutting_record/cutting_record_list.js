@@ -1,4 +1,5 @@
 frappe.listview_settings["Cutting Record"] = {
+  hide_name_column: true,
   filters: [["is_deleted", "=", 0]],
   onload(listview) {
     cutting_app.load_texts().then((t) => {
