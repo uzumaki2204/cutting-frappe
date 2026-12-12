@@ -12,6 +12,7 @@ required_apps = ["factory_management"]
 add_to_apps_screen = [{
     "name": app_name,
     "title": app_title,
+    "logo": "/assets/cutting/images/cutting-desktop.svg",
     "route": "/desk/trim-and-cutting",
     "has_permission": "cutting.access.can_open",
 }]
