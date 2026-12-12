@@ -5,5 +5,16 @@
   "title": "Cutting Reports",
   "module": "Cutting",
   "standard": "Yes",
-  "roles": [{"role": "Cutting Manager"}, {"role": "Cutting Viewer"}, {"role": "System Manager"}]
+  "roles": [
+    {
+      "role": "Cutting Manager"
+    },
+    {
+      "role": "Cutting Viewer"
+    },
+    {
+      "role": "System Manager"
+    }
+  ],
+  "icon": "bar-chart-2"
 }

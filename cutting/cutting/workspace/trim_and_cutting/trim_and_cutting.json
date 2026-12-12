@@ -29,7 +29,8 @@
       "type": "Link",
       "label": "Nhập Excel TRIM",
       "link_type": "Page",
-      "link_to": "trim-import"
+      "link_to": "trim-import",
+      "icon": "file-spreadsheet"
     },
     {
       "type": "Link",
@@ -58,7 +59,8 @@
       "type": "Link",
       "label": "Báo cáo Cutting",
       "link_type": "Page",
-      "link_to": "cutting-reports"
+      "link_to": "cutting-reports",
+      "icon": "bar-chart-2"
     },
     {
       "type": "Link",
